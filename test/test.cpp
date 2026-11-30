@@ -15,6 +15,7 @@
 #include "scope_guard.h"
 #include "scoped_callback.h"
 #include "stream.h"
+#include "stream_test.h"
 #include "string_utils.h"
 #include "string_utils_test.h"
 #include "task_runner.h"
@@ -215,6 +216,7 @@ int main(int argc, char* argv[]) {
   TestScopeGuard();
   TestScopedCallback();
   TestStream();
+  TestStreamStrings();
   TestStringUtils();
   TestThreadChecker();
   TestTaskRunner();

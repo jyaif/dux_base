@@ -28,6 +28,8 @@ add_executable(
   observer_list_test.h
   pool_test.cpp
   ring_buffer_test.cpp
+  stream_test.cpp
+  stream_test.h
   string_utils_test.cpp
   string_utils_test.h
   test.cpp

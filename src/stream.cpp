@@ -1,6 +1,5 @@
 #include "stream.h"
 
-#include <array>
 #include <cassert>
 #include <cstddef>
 
@@ -131,18 +130,20 @@ bool IStream::Read(double& value) {
 }
 
 bool IStream::Read(std::string& value) {
+  // Longer strings are rejected.
+  constexpr uint32_t kMaxStringSize = 32000;
   uint32_t size;
-  std::array<int8_t, 32000> buffer;
-  if (Read(size)) {
-    if (size >= buffer.size()) {
-      return false;
-    }
-    if (Read(buffer.data(), size)) {
-      value = std::string(buffer.data(), buffer.data() + size);
-      return true;
-    }
+  if (!Read(size) || size >= kMaxStringSize) {
+    return false;
   }
-  return false;
+  if (current_index_ + size > size_) {
+    return false;
+  }
+  // Copied straight from the stream: a 32KB buffer on the stack would be half
+  // of the web build's stack.
+  value.assign(reinterpret_cast<char const*>(ptr_ + current_index_), size);
+  current_index_ += size;
+  return true;
 }
 
 bool IStream::SkipBytes(size_t byte_count) {
